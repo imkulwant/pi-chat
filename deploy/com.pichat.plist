@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd agent for macOS. Edit the two paths below (USERNAME and the
+  project directory) before loading. Then:
+
+      cp deploy/com.pichat.plist ~/Library/LaunchAgents/
+      launchctl load ~/Library/LaunchAgents/com.pichat.plist
+
+  To stop:    launchctl unload ~/Library/LaunchAgents/com.pichat.plist
+  Logs:       tail -f /tmp/pi-chat.out /tmp/pi-chat.err
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.pichat</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/USERNAME/pi-chat/.venv/bin/uvicorn</string>
+    <string>app.main:app</string>
+    <string>--host</string>
+    <string>0.0.0.0</string>
+    <string>--port</string>
+    <string>8000</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/USERNAME/pi-chat</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OLLAMA_URL</key>
+    <string>http://localhost:11434</string>
+    <!-- Override the default model by uncommenting:
+    <key>OLLAMA_MODEL</key>
+    <string>llama3.2:1b</string>
+    -->
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/pi-chat.out</string>
+
+  <key>StandardErrorPath</key>
+  <string>/tmp/pi-chat.err</string>
+</dict>
+</plist>

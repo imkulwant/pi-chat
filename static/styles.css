@@ -1,0 +1,61 @@
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+/* Typing dots */
+.typing-dots { display: inline-flex; gap: 4px; align-items: center; }
+.typing-dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #a1a1aa;
+  animation: typing 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.30s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Recording pulse */
+.recording {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #f87171 !important;
+  animation: recpulse 1.2s infinite;
+}
+@keyframes recpulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+}
+
+/* Code blocks */
+.msg pre {
+  background: #09090b;
+  border: 1px solid #27272a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  margin: 6px 0;
+}
+.msg code:not(pre code) {
+  background: #27272a;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+/* Toast animation */
+.toast {
+  transform: translateX(0);
+  transition: transform .25s ease, opacity .25s ease;
+}
+.toast.leaving { opacity: 0; transform: translateX(20px); }
+
+/* Conversation item delete reveal on hover */
+.conv-item .del-btn { opacity: 0; }
+.conv-item:hover .del-btn { opacity: 1; }
